@@ -1,0 +1,16 @@
+{{define "ND_FABRIC_GROUP_VXLAN_RSC"}}
+resource "nd_fabric_group_vxlan" "{{.RscName}}" {
+{{- with .FabricGroupVxlan}}
+  fabric_name = {{printf "%q" .FabricName}}
+  {{- if .Management.AnycastGatewayMac}}
+  anycast_gateway_mac = {{printf "%q" .Management.AnycastGatewayMac}}
+  {{- end}}
+  {{- if .Management.MultisiteDelayRestore}}
+  multisite_delay_restore = {{deref_int64 .Management.MultisiteDelayRestore}}
+  {{- end}}
+  {{- if ne .Management.SecurityGroupTag nil}}
+  security_group_tag = {{printf "%q" (print .Management.SecurityGroupTag)}}
+  {{- end}}
+{{- end}}
+}
+{{end}}

@@ -22,4 +22,5 @@ files:
   - interface_ethernet.yaml
   - deploy_history.yaml
   - fabric_group_vxlan_aci.yaml
+  - fabric_group_vxlan.yaml
   #- sample.yaml

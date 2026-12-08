@@ -87,6 +87,23 @@ done
 echo "Stage 3 - Generating additional codec code"
 $GOPATH/bin/generator code -in generator/defs -template generator/templates -out $OUTDIR -provider ${PROVIDER} --types internal/common $REPLACE
 
+# Use the repository fixture and exercise the VXLAN group request codec.
+vxlan_group_test="$OUTDIR/manage/resource_fabric_group_vxlan/resource_fabric_group_vxlan_test.go"
+if [[ -f "$vxlan_group_test" ]]; then
+    sed -e 's|os.Getenv("GOPATH") + "/src/terraform-provider-ndfc"|"../../.."|' \
+        -e 's|dataFromModel, err = json.Marshal(\&modelDataRead)|v.PreMarshal(t.Context(), modelDataRead); dataFromModel, err = v.MarshalFabricPayload(modelDataRead)|' \
+        "$vxlan_group_test" > ./out/fabric_group_vxlan_test.go
+    gofmt -w ./out/fabric_group_vxlan_test.go
+    mv ./out/fabric_group_vxlan_test.go "$vxlan_group_test"
+fi
+
+# Match the resource address rendered by the example template.
+vxlan_group_import="examples/resources/nd_fabric_group_vxlan/import.sh"
+if [[ -f "$vxlan_group_import" ]]; then
+    sed 's|\.test_resource_fabric_group_vxlan |.test_resource_fabric_group_vxlan_1 |' "$vxlan_group_import" > ./out/fabric_group_vxlan_import.sh
+    cat ./out/fabric_group_vxlan_import.sh > "$vxlan_group_import"
+fi
+
 # Add license headers to all generated files
 $GOPATH/bin/addlicense -c "Cisco Systems, Inc. and its affiliates" -l "mpl" -s  internal/provider/resources/**/*_gen.go
 $GOPATH/bin/addlicense -c "Cisco Systems, Inc. and its affiliates" -l "mpl" -s  internal/manage/**/*_gen.go

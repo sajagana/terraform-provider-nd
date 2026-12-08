@@ -83,9 +83,10 @@ func marshalFabricPayload(model FabricModel, data *NDFCFabricCommonModel) ([]byt
 	return json.Marshal(data)
 }
 
-// namedFabricAPI sets up the API for reading, updating, or deleting a fabric
-// by name. For opt-in resources, it rejects blank names and escapes the name
-// for use as a URL path segment.
+// namedFabricAPI shares name handling across read, update, and delete. For
+// opt-in resources, reject blank names before FabricAPI can fall back to a
+// list or legacy endpoint. Escape the name because FabricAPI inserts it
+// directly into the URL path. Other resources keep their existing URL behavior.
 func namedFabricAPI(client *nd.Client, name string, opts *ndapi.APIOptions, dg *diag.Diagnostics) *api.FabricAPI {
 	if opts != nil {
 		if strings.TrimSpace(name) == "" {

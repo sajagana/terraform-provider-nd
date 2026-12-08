@@ -24,10 +24,10 @@ type NDFCFabricCommonModel struct {
 	Location                   NDFCLocationValue                  `json:"location,omitempty"`
 	AlertSuspend               string                             `json:"alertSuspend,omitempty"`
 	FeatureStatus              NDFCFeatureStatusValue             `json:"featureStatus,omitempty"`
+	ExternalStreamingSettings  NDFCExternalStreamingSettingsValue `json:"externalStreamingSettings,omitempty"`
 	Meta                       NDFCMetaValue                      `json:"meta,omitempty"`
 	Management                 NDFCManagementValue                `json:"management,omitempty"`
 	TelemetrySettings          NDFCTelemetrySettingsValue         `json:"telemetrySettings,omitempty"`
-	ExternalStreamingSettings  NDFCExternalStreamingSettingsValue `json:"externalStreamingSettings,omitempty"`
 }
 
 type NDFCLocationValue struct {
@@ -40,6 +40,58 @@ type NDFCFeatureStatusValue struct {
 	TelemetryStatus     string `json:"telemetry,omitempty"`
 	OrchestrationStatus string `json:"orchestration,omitempty"`
 	TrapForwarderStatus string `json:"trapForwarder,omitempty"`
+}
+
+type NDFCExternalStreamingSettingsValue struct {
+	Email      NDFCEmailValues                          `json:"email,omitempty"`
+	MessageBus NDFCMessageBusValues                     `json:"messageBus,omitempty"`
+	Syslog     NDFCExternalStreamingSettingsSyslogValue `json:"syslog,omitempty"`
+}
+
+type NDFCEmailValues []NDFCEmailValue
+
+type NDFCEmailValue struct {
+	Name                      string                      `json:"name,omitempty"`
+	ReceiverEmail             string                      `json:"receiverEmail,omitempty"`
+	Format                    string                      `json:"format,omitempty"`
+	StartDate                 string                      `json:"startDate,omitempty"`
+	CollectionFrequencyInDays *int64                      `json:"collectionFrequencyInDays,omitempty"`
+	OnlyIncludeActiveAlerts   *bool                       `json:"onlyIncludeActiveAlerts,omitempty"`
+	CollectionSettings        NDFCCollectionSettingsValue `json:"collectionSettings,omitempty"`
+}
+
+type NDFCCollectionSettingsValue struct {
+	CollectionType            string   `json:"collectionType,omitempty"`
+	Anomalies                 []string `json:"anomalies,omitempty"`
+	Advisories                []string `json:"advisories,omitempty"`
+	RiskAndConformanceReports []string `json:"riskAndConformanceReports,omitempty"`
+}
+
+type NDFCMessageBusValues []NDFCMessageBusValue
+
+type NDFCMessageBusValue struct {
+	Server             string                                `json:"server,omitempty"`
+	CollectionType     string                                `json:"collectionType,omitempty"`
+	CollectionSettings NDFCMessageBusCollectionSettingsValue `json:"collectionSettings,omitempty"`
+}
+
+type NDFCMessageBusCollectionSettingsValue struct {
+	CollectionSettingsCollectionType string   `json:"collectionType,omitempty"`
+	Anomalies                        []string `json:"anomalies,omitempty"`
+	Advisories                       []string `json:"advisories,omitempty"`
+	Statistics                       []string `json:"statistics,omitempty"`
+	Faults                           []string `json:"faults,omitempty"`
+	AuditLogs                        []string `json:"auditLogs,omitempty"`
+}
+
+type NDFCExternalStreamingSettingsSyslogValue struct {
+	SyslogServers      []string                          `json:"servers,omitempty"`
+	SyslogFacility     string                            `json:"facility,omitempty"`
+	CollectionSettings NDFCSyslogCollectionSettingsValue `json:"collectionSettings,omitempty"`
+}
+
+type NDFCSyslogCollectionSettingsValue struct {
+	SyslogAnomalies []string `json:"anomalies,omitempty"`
 }
 
 type NDFCMetaValue struct {
@@ -337,6 +389,21 @@ type NDFCManagementValue struct {
 	MultisiteLoopbackIpRange                   string                              `json:"multisiteLoopbackIpRange,omitempty"`
 	MultisiteUnderlaySubnetRange               string                              `json:"multisiteUnderlaySubnetRange,omitempty"`
 	MultisiteUnderlaySubnetTargetMask          *int64                              `json:"multisiteUnderlaySubnetTargetMask,omitempty"`
+	DownstreamVni                              *bool                               `json:"downstreamVni,omitempty"`
+	DownstreamL2VniRange                       string                              `json:"downstreamL2VniRange,omitempty"`
+	DownstreamL3VniRange                       string                              `json:"downstreamL3VniRange,omitempty"`
+	BgpSendCommunity                           *bool                               `json:"bgpSendCommunity,omitempty"`
+	BgpLogNeighborChange                       *bool                               `json:"bgpLogNeighborChange,omitempty"`
+	BgpBfd                                     *bool                               `json:"bgpBfd,omitempty"`
+	TenantRoutedMulticastV4V6                  *bool                               `json:"tenantRoutedMulticastV4V6,omitempty"`
+	AutoConfigureCloudSec                      *bool                               `json:"autoConfigureCloudSec,omitempty"`
+	CloudSecKey                                string                              `json:"cloudSecKey,omitempty"`
+	CloudSecAlgorithm                          string                              `json:"cloudSecAlgorithm,omitempty"`
+	CloudSecEnforcement                        string                              `json:"cloudSecEnforcement,omitempty"`
+	CloudSecReportTimer                        *int64                              `json:"cloudSecReportTimer,omitempty"`
+	MultisiteLoopbackIpv6Range                 string                              `json:"multisiteLoopbackIpv6Range,omitempty"`
+	MultisiteUnderlayIpv6SubnetRange           string                              `json:"multisiteUnderlayIpv6SubnetRange,omitempty"`
+	MultisiteUnderlayIpv6SubnetTargetMask      *int64                              `json:"multisiteUnderlayIpv6SubnetTargetMask,omitempty"`
 	NetflowSettings                            NDFCManagementNetflowSettingsValue  `json:"netflowSettings,omitempty"`
 }
 
@@ -569,56 +636,4 @@ type NDFCNasExportSettingsValue struct {
 
 type NDFCTelemetrySettingsEnergyManagementValue struct {
 	Cost *float64 `json:"cost,omitempty"`
-}
-
-type NDFCExternalStreamingSettingsValue struct {
-	Email      NDFCEmailValues                          `json:"email,omitempty"`
-	MessageBus NDFCMessageBusValues                     `json:"messageBus,omitempty"`
-	Syslog     NDFCExternalStreamingSettingsSyslogValue `json:"syslog,omitempty"`
-}
-
-type NDFCEmailValues []NDFCEmailValue
-
-type NDFCEmailValue struct {
-	Name                      string                      `json:"name,omitempty"`
-	ReceiverEmail             string                      `json:"receiverEmail,omitempty"`
-	Format                    string                      `json:"format,omitempty"`
-	StartDate                 string                      `json:"startDate,omitempty"`
-	CollectionFrequencyInDays *int64                      `json:"collectionFrequencyInDays,omitempty"`
-	OnlyIncludeActiveAlerts   *bool                       `json:"onlyIncludeActiveAlerts,omitempty"`
-	CollectionSettings        NDFCCollectionSettingsValue `json:"collectionSettings,omitempty"`
-}
-
-type NDFCCollectionSettingsValue struct {
-	CollectionType            string   `json:"collectionType,omitempty"`
-	Anomalies                 []string `json:"anomalies,omitempty"`
-	Advisories                []string `json:"advisories,omitempty"`
-	RiskAndConformanceReports []string `json:"riskAndConformanceReports,omitempty"`
-}
-
-type NDFCMessageBusValues []NDFCMessageBusValue
-
-type NDFCMessageBusValue struct {
-	Server             string                                `json:"server,omitempty"`
-	CollectionType     string                                `json:"collectionType,omitempty"`
-	CollectionSettings NDFCMessageBusCollectionSettingsValue `json:"collectionSettings,omitempty"`
-}
-
-type NDFCMessageBusCollectionSettingsValue struct {
-	CollectionSettingsCollectionType string   `json:"collectionType,omitempty"`
-	Anomalies                        []string `json:"anomalies,omitempty"`
-	Advisories                       []string `json:"advisories,omitempty"`
-	Statistics                       []string `json:"statistics,omitempty"`
-	Faults                           []string `json:"faults,omitempty"`
-	AuditLogs                        []string `json:"auditLogs,omitempty"`
-}
-
-type NDFCExternalStreamingSettingsSyslogValue struct {
-	SyslogServers      []string                          `json:"servers,omitempty"`
-	SyslogFacility     string                            `json:"facility,omitempty"`
-	CollectionSettings NDFCSyslogCollectionSettingsValue `json:"collectionSettings,omitempty"`
-}
-
-type NDFCSyslogCollectionSettingsValue struct {
-	SyslogAnomalies []string `json:"anomalies,omitempty"`
 }

@@ -3378,3 +3378,117 @@ resource:
     validator: 'Between(8, 31)'
     ndfc_nested:
       - management
+
+  # Transport fields used only by the VXLAN Fabric Group resource.
+  - model_name: downstreamVni
+    tf_name: downstream_vni
+    description: Allows member fabrics to use different VNIs for the same network or VRF.
+    type: Bool
+    ndfc_type: bool
+    ndfc_nested:
+      - management
+
+  - model_name: downstreamL2VniRange
+    tf_name: downstream_l2_vni_range
+    description: The global Layer 2 VNI allocation range when downstream VNI is enabled.
+    type: String
+    ndfc_nested:
+      - management
+
+  - model_name: downstreamL3VniRange
+    tf_name: downstream_l3_vni_range
+    description: The global Layer 3 VNI allocation range when downstream VNI is enabled.
+    type: String
+    ndfc_nested:
+      - management
+
+  - model_name: bgpSendCommunity
+    tf_name: bgp_send_community
+    description: Enables sending BGP communities on automatically created multi-site underlay links.
+    type: Bool
+    ndfc_type: bool
+    ndfc_nested:
+      - management
+
+  - model_name: bgpLogNeighborChange
+    tf_name: bgp_log_neighbor_change
+    description: Logs BGP neighbor state changes on automatically created multi-site underlay links.
+    type: Bool
+    ndfc_type: bool
+    ndfc_nested:
+      - management
+
+  - model_name: bgpBfd
+    tf_name: bgp_bfd
+    description: Enables BGP Bidirectional Forwarding Detection on automatically created multi-site underlay links.
+    type: Bool
+    ndfc_type: bool
+    ndfc_nested:
+      - management
+
+  - model_name: tenantRoutedMulticastV4V6
+    tf_name: tenant_routed_multicast_v4_v6
+    description: Enables tenant routed multicast for IPv4 or IPv6 across sites.
+    type: Bool
+    ndfc_type: bool
+    ndfc_nested:
+      - management
+
+  - model_name: autoConfigureCloudSec
+    tf_name: auto_configure_cloud_sec
+    description: Enables automatic CloudSec configuration on border gateways.
+    type: Bool
+    ndfc_type: bool
+    ndfc_nested:
+      - management
+
+  - model_name: cloudSecKey
+    tf_name: cloud_sec_key
+    description: The Cisco Type 7 encrypted CloudSec key.
+    type: String
+    optional: true
+    sensitive: true
+    ndfc_nested:
+      - management
+
+  - model_name: cloudSecAlgorithm
+    tf_name: cloud_sec_algorithm
+    description: The CloudSec encryption algorithm.
+    type: String
+    ndfc_nested:
+      - management
+
+  - model_name: cloudSecEnforcement
+    tf_name: cloud_sec_enforcement
+    description: The CloudSec enforcement mode.
+    type: String
+    ndfc_nested:
+      - management
+
+  - model_name: cloudSecReportTimer
+    tf_name: cloud_sec_report_timer
+    description: The CloudSec status polling interval in minutes.
+    type: Int64
+    ndfc_nested:
+      - management
+
+  - model_name: multisiteLoopbackIpv6Range
+    tf_name: multisite_loopback_ipv6_range
+    description: The IPv6 CIDR range for multi-site VTEP loopbacks.
+    type: String
+    ndfc_nested:
+      - management
+
+  - model_name: multisiteUnderlayIpv6SubnetRange
+    tf_name: multisite_underlay_ipv6_subnet_range
+    description: The IPv6 CIDR pool for point-to-point DCI links.
+    type: String
+    ndfc_nested:
+      - management
+
+  - model_name: multisiteUnderlayIpv6SubnetTargetMask
+    tf_name: multisite_underlay_ipv6_subnet_target_mask
+    description: The target prefix length for IPv6 subnets allocated to point-to-point DCI links.
+    type: Int64
+    ndfc_nested:
+      - management
